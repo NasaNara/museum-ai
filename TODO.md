@@ -7,7 +7,7 @@ Kerjakan berurutan. Satu fase selesai jika kriterianya lolos.
 - [x] Buat repo Git
 - [x] Inisialisasi Astro dengan TypeScript strict
 - [x] Susun struktur folder sesuai `KEBUTUHAN.md`
-- [ ] Deploy halaman kosong
+- [x] Deploy halaman kosong
 
 **Lolos jika:** build sukses dan URL preview bisa dibuka.
 
