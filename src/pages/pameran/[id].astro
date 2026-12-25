@@ -1,0 +1,51 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { klaimTayang } from '../../lib/klaim';
+import '../../styles/tokens.css';
+
+export async function getStaticPaths() {
+  const pameran = await getCollection('exhibits');
+  return pameran.map((p) => ({ params: { id: p.id }, props: { pameran: p } }));
+}
+
+const { pameran } = Astro.props as { pameran: CollectionEntry<'exhibits'> };
+const klaim = klaimTayang(pameran.data.klaim);
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pameran.data.nama} — Museum AI yang Udah Mati</title>
+  </head>
+  <body>
+    <main>
+      <p><a href={import.meta.env.BASE_URL}>Koridor</a></p>
+      <h1>{pameran.data.nama}</h1>
+      <p>{pameran.data.pembuat}</p>
+      <p>Status: {pameran.data.status}</p>
+      <p>Kanal: {pameran.data.kanal}</p>
+      {
+        klaim.length === 0 ? (
+          <p>Belum ada klaim yang layak tayang.</p>
+        ) : (
+          <ul>
+            {klaim.map((k) => (
+              <li>
+                {k.status === 'bertentangan' ? <strong>Sumber berbeda pendapat: </strong> : null}
+                {k.teks}
+                {k.sumber.map((s) => (
+                  <>
+                    {' '}
+                    <a href={s.url}>{s.penerbit}</a>
+                  </>
+                ))}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </main>
+  </body>
+</html>

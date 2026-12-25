@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import '../styles/tokens.css';
+
+const pameran = (await getCollection('exhibits')).sort((a, b) =>
+  a.data.nama.localeCompare(b.data.nama),
+);
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Museum AI yang Udah Mati</title>
+  </head>
+  <body>
+    <main>
+      <h1>Museum AI yang Udah Mati</h1>
+      <p>Lihat wujud lamanya, cek sumbernya.</p>
+      {
+        pameran.length === 0 ? (
+          <p>Belum ada pameran yang layak tayang.</p>
+        ) : (
+          <ul>
+            {pameran.map((p) => (
+              <li>
+                <a href={`${import.meta.env.BASE_URL}pameran/${p.id}/`}>{p.data.nama}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </main>
+  </body>
+</html>

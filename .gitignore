@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.freebuff/
+.cloud-attachments/
+museum-ai.zip
+.env
+.env.*
